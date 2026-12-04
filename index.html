@@ -52,7 +52,7 @@ nav button.a{background:var(--hi);color:var(--pri)}
   <div class="card">
     <div class="row"><select id="city"></select><button class="btn alt" id="gps">📍 Lokasi</button></div>
     <div id="list" style="margin-top:8px"></div>
-    <div class="note">Waktu dikira (Subuh &amp; Isyak 18°, Asar Syafie). Sila semak dengan JAKIM / e-solat untuk waktu rasmi.</div>
+    <div class="note">Waktu dikira ikut kaedah JAKIM (Subuh &amp; Isyak 18°, Asar Syafie, ihtiyati 2 minit). Waktu rasmi zon anda mungkin berbeza 1–3 minit; rujuk e-solat JAKIM.</div>
   </div>
 </section>
 
@@ -95,7 +95,7 @@ function times(d,lat,lng,tz){
   var A=function(a){return (-sin(a)-sin(lat)*sin(dec))/(cos(lat)*cos(dec))};
   var T=function(a){return acos(A(a))/15};
   var asrA=-Math.atan(1/(1+tan(Math.abs(lat-dec))))/R*-1; asrA=-(Math.atan(1/(1+tan(Math.abs(lat-dec))))/R);
-  var h={imsak:noon-T(18)-1/6,subuh:noon-T(18),syuruk:noon-T(0.833),zohor:noon+2/60,asar:noon+acos(A(asrA))/15,maghrib:noon+T(0.833),isyak:noon+T(18)};
+  var ih=2/60;var h={imsak:noon-T(18)+ih-1/6,subuh:noon-T(18)+ih,syuruk:noon-T(0.833)-ih,zohor:noon+ih,asar:noon+acos(A(asrA))/15+ih,maghrib:noon+T(0.833)+ih,isyak:noon+T(18)+ih};
   var o={},base=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());
   for(var k in h)o[k]=new Date(base+(h[k]-tz)*36e5+30e3);
   return o;
